@@ -23,16 +23,16 @@ import { ReturnsPage } from './pages/ReturnsPage';
 import { ShippingPage } from './pages/ShippingPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 
-type PageType = 'home' | 'products' | 'hair' | 'hand' | 'nails' | 'eyebrow' | 'tongue' | 
-                'about' | 'contact' | 'account' | 'orders' | 'wishlist' | 'blog' | 
-                'faq' | 'terms' | 'privacy' | 'returns' | 'shipping' | 'checkout';
+type PageType = 'home' | 'products' | 'hair' | 'hand' | 'nails' | 'eyebrow' | 'tongue' |
+  'about' | 'contact' | 'account' | 'orders' | 'wishlist' | 'blog' |
+  'faq' | 'terms' | 'privacy' | 'returns' | 'shipping' | 'checkout';
 
 const App: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<PageType>('home');
   const [isCartOpen, setIsCartOpen] = useState(false);
 
-  const handleNavigate = (page: PageType) => {
-    setCurrentPage(page);
+  const handleNavigate = (page: string) => {
+    setCurrentPage(page as PageType);
     setIsCartOpen(false);
   };
 
@@ -84,12 +84,12 @@ const App: React.FC = () => {
   return (
     <CartProvider>
       <div className="min-h-screen bg-white">
-        <Header 
-          onNavigate={handleNavigate} 
+        <Header
+          onNavigate={handleNavigate}
           onCartToggle={() => setIsCartOpen(!isCartOpen)}
           currentPage={currentPage}
         />
-        
+
         <AnimatePresence mode="wait">
           <motion.div
             key={currentPage}

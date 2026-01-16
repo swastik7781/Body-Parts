@@ -44,13 +44,13 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
 
   const [selectedCategory, setSelectedCategory] = React.useState('All');
 
-  const displayProducts = selectedCategory === 'All' 
-    ? allProducts 
-    : selectedCategory === 'Shreeya' 
-    ? shreeyaProducts
-    : selectedCategory === 'Abhijeet'
-    ? abhijeetProducts
-    : allProducts.filter(p => p.category.toLowerCase() === selectedCategory.toLowerCase());
+  const displayProducts = selectedCategory === 'All'
+    ? allProducts
+    : selectedCategory === 'Shreeya'
+      ? shreeyaProducts
+      : selectedCategory === 'Abhijeet'
+        ? abhijeetProducts
+        : allProducts.filter(p => p.category.toLowerCase() === selectedCategory.toLowerCase());
 
   // Crazy animation variants for "Shreeya"
   const shreeyaLetterVariants = {
@@ -62,16 +62,16 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
       transition: {
         duration: 0.5,
         repeat: Infinity,
-        repeatType: 'reverse'
+        repeatType: 'reverse' as const
       }
     }
   };
 
   // EVEN CRAZIER animation variants for "Abhijeet"
   const abhijeetLetterVariants = {
-    initial: { 
-      scale: 1, 
-      rotate: 0, 
+    initial: {
+      scale: 1,
+      rotate: 0,
       color: '#000000',
       skewX: 0,
       skewY: 0,
@@ -85,7 +85,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
       transition: {
         duration: 0.3,
         repeat: Infinity,
-        repeatType: 'reverse',
+        repeatType: 'reverse' as const,
         ease: "easeInOut"
       }
     }
@@ -247,7 +247,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
                 repeatType: 'reverse'
               }}
             />
-            
+
             <motion.div
               className="inline-block relative z-10"
               animate={{
@@ -290,7 +290,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
                       ease: "easeInOut"
                     }}
                     className="inline-block"
-                    style={{ 
+                    style={{
                       display: 'inline-block',
                       filter: 'drop-shadow(0 0 20px rgba(255,0,0,0.5))'
                     }}
@@ -300,7 +300,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
                 ))}
               </h2>
             </motion.div>
-            
+
             <motion.p
               className="text-3xl text-gray-600 mt-6 relative z-10"
               animate={{
@@ -330,30 +330,28 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
             const Icon = product.icon;
             const isShreeyaProduct = product.category === 'shreeya';
             const isAbhijeetProduct = product.category === 'abhijeet';
-            
+
             return (
               <motion.div
                 key={product.id}
                 initial={{ y: 50, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: index * 0.1 }}
-                whileHover={{ 
+                whileHover={{
                   y: -10,
                   scale: isShreeyaProduct || isAbhijeetProduct ? 1.05 : 1.02,
                   rotate: isShreeyaProduct || isAbhijeetProduct ? [0, 2, -2, 0] : 0
                 }}
               >
-                <Card className={`overflow-hidden hover:shadow-xl transition-all ${
-                  isShreeyaProduct ? 'border-2 border-gradient-to-r from-purple-400 to-pink-400' : 
-                  isAbhijeetProduct ? 'border-2 border-gradient-to-r from-red-400 via-yellow-400 to-blue-400' : ''
-                }`}>
+                <Card className={`overflow-hidden hover:shadow-xl transition-all ${isShreeyaProduct ? 'border-2 border-gradient-to-r from-purple-400 to-pink-400' :
+                    isAbhijeetProduct ? 'border-2 border-gradient-to-r from-red-400 via-yellow-400 to-blue-400' : ''
+                  }`}>
                   {(isShreeyaProduct || isAbhijeetProduct) && (
                     <motion.div
-                      className={`absolute top-4 right-4 z-10 text-white px-3 py-1 rounded-full text-sm font-bold ${
-                        isShreeyaProduct 
-                          ? 'bg-gradient-to-r from-purple-500 to-pink-500' 
+                      className={`absolute top-4 right-4 z-10 text-white px-3 py-1 rounded-full text-sm font-bold ${isShreeyaProduct
+                          ? 'bg-gradient-to-r from-purple-500 to-pink-500'
                           : 'bg-gradient-to-r from-red-500 via-yellow-500 to-blue-500'
-                      }`}
+                        }`}
                       animate={{
                         scale: [1, 1.1, 1],
                         rotate: [0, 5, -5, 0],
@@ -367,14 +365,13 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
                       {isShreeyaProduct ? 'EXCLUSIVE' : 'COSMIC'}
                     </motion.div>
                   )}
-                  
-                  <div className={`h-48 bg-gradient-to-br flex items-center justify-center relative ${
-                    isShreeyaProduct 
-                      ? 'from-purple-100 via-pink-100 to-yellow-100' 
+
+                  <div className={`h-48 bg-gradient-to-br flex items-center justify-center relative ${isShreeyaProduct
+                      ? 'from-purple-100 via-pink-100 to-yellow-100'
                       : isAbhijeetProduct
-                      ? 'from-red-100 via-orange-100 via-yellow-100 via-green-100 via-blue-100 to-purple-100'
-                      : 'from-gray-100 to-gray-200'
-                  }`}>
+                        ? 'from-red-100 via-orange-100 via-yellow-100 via-green-100 via-blue-100 to-purple-100'
+                        : 'from-gray-100 to-gray-200'
+                    }`}>
                     {(isShreeyaProduct || isAbhijeetProduct) && (
                       <motion.div
                         className="absolute inset-0 opacity-20"
@@ -403,32 +400,31 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
                       />
                     )}
                     <motion.div
-                      animate={{ 
+                      animate={{
                         scale: isShreeyaProduct || isAbhijeetProduct ? [1, 1.3, 1] : [1, 1.1, 1],
                         rotate: isShreeyaProduct ? [0, 360] : isAbhijeetProduct ? [0, 720, -720, 0] : 0,
                       }}
-                      transition={{ 
-                        duration: isAbhijeetProduct ? 1 : 3, 
+                      transition={{
+                        duration: isAbhijeetProduct ? 1 : 3,
                         repeat: Infinity,
                         repeatType: 'reverse'
                       }}
                     >
-                      <Icon 
-                        className="w-16 h-16" 
-                        style={{ 
+                      <Icon
+                        className="w-16 h-16"
+                        style={{
                           color: isShreeyaProduct ? '#8B5CF6' : isAbhijeetProduct ? '#FF0000' : '#D4AF37',
-                          filter: isShreeyaProduct ? 'drop-shadow(0 0 10px rgba(139, 92, 246, 0.5))' : 
-                                 isAbhijeetProduct ? 'drop-shadow(0 0 20px rgba(255, 0, 0, 0.8))' : 'none'
-                        }} 
+                          filter: isShreeyaProduct ? 'drop-shadow(0 0 10px rgba(139, 92, 246, 0.5))' :
+                            isAbhijeetProduct ? 'drop-shadow(0 0 20px rgba(255, 0, 0, 0.8))' : 'none'
+                        }}
                       />
                     </motion.div>
                   </div>
-                  
+
                   <CardContent className="p-6">
                     <div className="flex justify-between items-start mb-2">
-                      <h3 className={`text-xl font-serif font-bold ${
-                        isShreeyaProduct ? 'text-purple-600' : isAbhijeetProduct ? 'text-red-600' : ''
-                      }`}>
+                      <h3 className={`text-xl font-serif font-bold ${isShreeyaProduct ? 'text-purple-600' : isAbhijeetProduct ? 'text-red-600' : ''
+                        }`}>
                         {product.name.includes('Shreeya') ? (
                           <span>
                             {product.name.split(' ').map((word, wordIndex) => (
@@ -488,22 +484,20 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
                         <span className="text-sm">{product.rating}</span>
                       </div>
                     </div>
-                    <div className={`text-2xl font-bold mb-4 ${
-                      isShreeyaProduct ? 'text-purple-600' : isAbhijeetProduct ? 'text-red-600' : ''
-                    }`} style={{ 
-                      color: isShreeyaProduct ? '#8B5CF6' : isAbhijeetProduct ? '#FF0000' : '#D4AF37' 
-                    }}>
+                    <div className={`text-2xl font-bold mb-4 ${isShreeyaProduct ? 'text-purple-600' : isAbhijeetProduct ? 'text-red-600' : ''
+                      }`} style={{
+                        color: isShreeyaProduct ? '#8B5CF6' : isAbhijeetProduct ? '#FF0000' : '#D4AF37'
+                      }}>
                       ₹{product.price}
                     </div>
                     <Button
-                      className={`w-full ${
-                        isShreeyaProduct 
-                          ? 'bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700' 
+                      className={`w-full ${isShreeyaProduct
+                          ? 'bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700'
                           : isAbhijeetProduct
-                          ? 'bg-gradient-to-r from-red-600 via-orange-500 via-yellow-500 via-green-500 via-blue-500 to-purple-600 hover:from-red-700 hover:via-orange-600 hover:via-yellow-600 hover:via-green-600 hover:via-blue-600 hover:to-purple-700'
-                          : 'bg-black hover:bg-gray-800'
-                      }`}
-                      whileHover={{ 
+                            ? 'bg-gradient-to-r from-red-600 via-orange-500 via-yellow-500 via-green-500 via-blue-500 to-purple-600 hover:from-red-700 hover:via-orange-600 hover:via-yellow-600 hover:via-green-600 hover:via-blue-600 hover:to-purple-700'
+                            : 'bg-black hover:bg-gray-800'
+                        }`}
+                      whileHover={{
                         scale: 1.02,
                         rotate: isShreeyaProduct || isAbhijeetProduct ? [0, 2, -2, 0] : 0
                       }}
@@ -540,7 +534,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
                 Shreeya
               </div>
             </motion.div>
-            
+
             <motion.div
               className="fixed top-40 right-10 z-0 opacity-30 pointer-events-none"
               animate={{
@@ -560,7 +554,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
                 Shreeya
               </div>
             </motion.div>
-            
+
             <motion.div
               className="fixed bottom-20 left-20 z-0 opacity-30 pointer-events-none"
               animate={{
@@ -607,7 +601,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
                 Abhijeet
               </div>
             </motion.div>
-            
+
             <motion.div
               className="fixed top-40 right-10 z-0 opacity-40 pointer-events-none"
               animate={{
@@ -630,7 +624,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
                 Abhijeet
               </div>
             </motion.div>
-            
+
             <motion.div
               className="fixed bottom-20 left-20 z-0 opacity-40 pointer-events-none"
               animate={{

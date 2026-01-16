@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
-import { Zap, Hand, Eye, Heart, Star, ShoppingCart, Filter, Droplets, Sparkles, Crown, Flame, Zap as Lightning, Wind, Sun, Moon, Radio, Waves, Brain, Rocket, Infinity, Users, Package, TrendingUp, ArrowRight } from 'lucide-react';
+import { Zap, Hand, Eye, Heart, Star, ShoppingCart, Filter, Droplets, Sparkles, Crown, Flame, Zap as Lightning, Wind, Sun, Moon, Radio, Waves, Brain, Rocket, Users, Package, TrendingUp, ArrowRight } from 'lucide-react';
 
 interface HomePageProps {
   onNavigate: (page: string) => void;
@@ -90,9 +90,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         transition={{ duration: 2 }}
         className="text-center mb-8"
       >
-        <motion.h1 
+        <motion.h1
           className="text-6xl md:text-8xl font-bold mb-4"
-          style={{ 
+          style={{
             fontFamily: 'Comic Sans MS, cursive',
             textShadow: `3px 3px 0 ${worldColors[0]}, -3px -3px 0 ${worldColors[1]}, 3px -3px 0 ${worldColors[2]}, -3px 3px 0 ${worldColors[3]}`,
             color: worldColors[Math.floor(Math.random() * worldColors.length)]
@@ -101,9 +101,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         >
           🌈 ARNAB'S BODY PARTS STORE 🌈
         </motion.h1>
-        <motion.p 
+        <motion.p
           className="text-2xl md:text-3xl font-bold"
-          style={{ 
+          style={{
             fontFamily: 'Comic Sans MS, cursive',
             color: worldColors[Math.floor(Math.random() * worldColors.length)],
             backgroundColor: worldColors[Math.floor(Math.random() * worldColors.length)],
@@ -122,24 +122,24 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           const randomColor1 = worldColors[Math.floor(Math.random() * worldColors.length)];
           const randomColor2 = worldColors[Math.floor(Math.random() * worldColors.length)];
           const randomColor3 = worldColors[Math.floor(Math.random() * worldColors.length)];
-          
+
           return (
             <motion.div
               key={part.id}
-              initial={{ 
-                scale: 0, 
+              initial={{
+                scale: 0,
                 rotate: Math.random() * 720,
                 x: Math.random() * 200 - 100,
                 y: Math.random() * 200 - 100
               }}
-              animate={{ 
-                scale: 1, 
+              animate={{
+                scale: 1,
                 rotate: 0,
                 x: 0,
                 y: 0
               }}
-              transition={{ 
-                duration: 0.5, 
+              transition={{
+                duration: 0.5,
                 delay: index * 0.1,
                 type: "spring"
               }}
@@ -151,16 +151,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               }}
               className="relative"
             >
-              <Card 
+              <Card
                 className="overflow-hidden border-4"
-                style={{ 
+                style={{
                   backgroundColor: randomColor1,
                   borderColor: randomColor2,
                   boxShadow: `0 0 20px ${randomColor3}`,
                   transform: `rotate(${Math.random() * 4 - 2}deg)`
                 }}
               >
-                <div 
+                <div
                   className="h-32 flex items-center justify-center relative"
                   style={{ backgroundColor: randomColor2 }}
                 >
@@ -176,13 +176,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                       ease: "linear"
                     }}
                   >
-                    <Icon 
-                      className="w-16 h-16" 
-                      style={{ 
+                    <Icon
+                      className="w-16 h-16"
+                      style={{
                         color: randomColor3,
                         filter: `drop-shadow(0 0 10px ${randomColor1})`,
                         transform: `rotate(${Math.random() * 45}deg)`
-                      }} 
+                      }}
                     />
                   </motion.div>
                   <motion.div
@@ -193,11 +193,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     ARNAB ORIGINAL
                   </motion.div>
                 </div>
-                
+
                 <CardContent className="p-4" style={{ backgroundColor: randomColor3 }}>
-                  <motion.h3 
+                  <motion.h3
                     className="text-lg font-bold mb-2"
-                    style={{ 
+                    style={{
                       fontFamily: 'Comic Sans MS, cursive',
                       color: randomColor1,
                       textShadow: `1px 1px 2px ${randomColor2}`
@@ -206,9 +206,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   >
                     {part.name}
                   </motion.h3>
-                  <motion.div 
+                  <motion.div
                     className="text-2xl font-black mb-3"
-                    style={{ 
+                    style={{
                       fontFamily: 'Comic Sans MS, cursive',
                       color: randomColor2,
                       backgroundColor: randomColor1,
@@ -223,9 +223,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                   >
-                    <Button 
+                    <Button
                       className="w-full font-bold text-white"
-                      style={{ 
+                      style={{
                         fontFamily: 'Comic Sans MS, cursive',
                         backgroundColor: randomColor1,
                         borderColor: randomColor2,
@@ -251,9 +251,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         }}
         animate={sastaAnimations.wiggle}
       >
-        <motion.h2 
+        <motion.h2
           className="text-4xl font-bold mb-4"
-          style={{ 
+          style={{
             fontFamily: 'Comic Sans MS, cursive',
             color: worldColors[Math.floor(Math.random() * worldColors.length)],
             textShadow: `2px 2px 4px ${worldColors[Math.floor(Math.random() * worldColors.length)]}`
@@ -261,9 +261,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         >
           🎉 SPECIAL ARNAB OFFER! 🎉
         </motion.h2>
-        <motion.p 
+        <motion.p
           className="text-xl font-bold"
-          style={{ 
+          style={{
             fontFamily: 'Comic Sans MS, cursive',
             color: worldColors[Math.floor(Math.random() * worldColors.length)],
             backgroundColor: worldColors[Math.floor(Math.random() * worldColors.length)],
@@ -296,8 +296,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            <Button 
-              size="lg" 
+            <Button
+              size="lg"
               className="bg-black hover:bg-gray-800 text-white px-8 py-4 text-lg"
               onClick={() => onNavigate('products')}
             >
