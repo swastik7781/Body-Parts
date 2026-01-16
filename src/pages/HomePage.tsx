@@ -19,7 +19,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     { id: 4, name: "Arnab's Fire Mouth", price: 59999, icon: Flame, color: '#FF4500' },
     { id: 5, name: "Arnab's Rainbow Hair", price: 89999, icon: Zap, color: '#32CD32' },
     { id: 6, name: "Arnab's Quantum Hands", price: 119999, icon: Hand, color: '#9370DB' },
-    { id: 7, name: "Arnab's Infinity Fingers", price: 49999, icon: Infinity, color: '#FF69B4' },
+    { id: 7, name: "Arnab's Infinity Fingers", price: 49999, icon: Sparkles, color: '#FF69B4' },
     { id: 8, name: "Arnab's Cosmic Nails", price: 29999, icon: Star, color: '#00BFFF' },
     { id: 9, name: "Arnab's Thunder Heart", price: 199999, icon: Heart, color: '#DC143C' },
     { id: 10, name: "Arnab's Solar Lungs", price: 159999, icon: Sun, color: '#FFA500' },
